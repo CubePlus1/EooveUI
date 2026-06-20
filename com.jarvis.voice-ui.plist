@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.jarvis.voice-ui</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/node</string>
+    <string>/Users/sevencolor/code/0sci/0317zcmodel/jarvis-voice-ui/server.js</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/sevencolor/code/0sci/0317zcmodel/jarvis-voice-ui</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOST</key>
+    <string>0.0.0.0</string>
+    <key>GATEWAY_ORIGIN</key>
+    <string>http://116.62.109.200:8000</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/Users/sevencolor/code/0sci/0317zcmodel/jarvis-voice-ui/server.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/sevencolor/code/0sci/0317zcmodel/jarvis-voice-ui/server.err.log</string>
+</dict>
+</plist>

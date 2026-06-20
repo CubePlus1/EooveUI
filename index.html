@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>莫芮娜 Voice Console</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="conversation" aria-label="Morena conversation">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">A40 LOCAL STACK</p>
+            <h1>莫芮娜</h1>
+          </div>
+          <div class="status-pill" id="healthPill">
+            <span class="status-dot"></span>
+            <span id="healthText">checking</span>
+          </div>
+        </header>
+
+        <div class="transcript" id="transcript" aria-live="polite">
+          <article class="message assistant">
+            <span class="role">莫芮娜</span>
+            <p>我在这里，小柒。打开自动聆听后，说完停顿一下，我会自动回应你。</p>
+          </article>
+        </div>
+
+        <form class="composer" id="textForm">
+          <button class="secondary talk-button" id="manualButton" type="button">按一次说话</button>
+          <input id="textInput" autocomplete="off" placeholder="也可以直接输入文字..." />
+          <button type="submit" id="sendTextButton">发送</button>
+        </form>
+      </section>
+
+      <aside class="control-panel" aria-label="Voice controls">
+        <section class="session-panel" aria-label="Conversation history">
+          <div class="session-head">
+            <div>
+              <div class="panel-title">历史会话</div>
+              <p id="sessionHint">本地保存上下文</p>
+            </div>
+            <button class="secondary new-session-button" id="newSessionButton" type="button">新对话</button>
+          </div>
+          <div class="session-list" id="sessionList"></div>
+        </section>
+
+        <section class="voice-core">
+          <div class="orb" id="orb">
+            <canvas id="meterCanvas" width="260" height="260" aria-label="voice meter"></canvas>
+            <div class="orb-label">
+              <strong id="modeLabel">待命</strong>
+              <span id="levelText">0%</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="primary" id="listenButton" type="button">启动自动聆听</button>
+            <button class="secondary" id="stopButton" type="button" disabled>停止</button>
+          </div>
+        </section>
+
+        <section class="settings">
+          <label>
+            <span>Gateway</span>
+            <input id="gatewayInput" value="/gateway" />
+          </label>
+          <label>
+            <span>静音自动发送</span>
+            <input id="silenceMs" type="range" min="500" max="2500" step="100" value="1100" />
+            <output id="silenceMsValue">1100ms</output>
+          </label>
+          <label>
+            <span>人声阈值</span>
+            <input id="voiceThreshold" type="range" min="1" max="30" step="1" value="7" />
+            <output id="voiceThresholdValue">7%</output>
+          </label>
+          <label>
+            <span>TTS 后端</span>
+            <select id="ttsBackendSelect">
+              <option value="cosyvoice">CosyVoice</option>
+              <option value="piper">Piper 极速</option>
+              <option value="xtts">XTTS</option>
+            </select>
+          </label>
+          <label class="toggle-row">
+            <span>流式播放</span>
+            <input id="ttsStreaming" type="checkbox" checked />
+          </label>
+          <label id="speechSpeedRow">
+            <span>说话速度</span>
+            <input id="speechSpeed" type="range" min="0.65" max="1.45" step="0.05" value="1" />
+            <output id="speechSpeedValue">1.00x</output>
+          </label>
+          <label class="voice-row">
+            <span>回复音色</span>
+            <select id="voiceSelect">
+              <option value="中文男">中文男</option>
+              <option value="中文女">中文女</option>
+              <option value="英文男">英文男</option>
+              <option value="英文女">英文女</option>
+            </select>
+            <input id="voiceInput" autocomplete="off" placeholder="XTTS 可填 custom/voice.wav 或音色名" />
+          </label>
+        </section>
+
+        <section class="service-grid" id="serviceGrid">
+          <div><span>Gateway</span><b id="svcGateway">...</b></div>
+          <div><span>LLM</span><b id="svcLlm">...</b></div>
+          <div><span>TTS</span><b id="svcTts">...</b></div>
+          <div><span>Piper</span><b id="svcPiper">...</b></div>
+          <div><span>XTTS</span><b id="svcXtts">...</b></div>
+          <div><span>Embedding</span><b id="svcEmbedding">...</b></div>
+        </section>
+
+        <section class="event-log">
+          <div class="panel-title">事件</div>
+          <ol id="eventLog"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <script src="./vad.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

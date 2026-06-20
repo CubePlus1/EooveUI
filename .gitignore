@@ -1,0 +1,18 @@
+node_modules/
+.DS_Store
+
+# Local runtime data
+data/
+*.log
+*.pid
+
+# Local TLS certificates and Caddy runtime files
+certs/
+caddy-config/
+caddy-data/
+bin/
+
+# Editor and temp files
+.env
+.env.*
+.codex_tmp/
